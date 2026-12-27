@@ -3,8 +3,8 @@ st.set_page_config(page_title='Zippto Night Owl', layout='wide')
 
 @st.cache_data
 def load():
-    o = pd.read_csv('data/orders_clean.csv.gz', parse_dates=['d'])
-    s = pd.read_csv('data/store_nights.csv', parse_dates=['d'])
+    o = pd.read_csv('orders_clean.csv.gz', parse_dates=['d'])
+    s = pd.read_csv('store_nights.csv', parse_dates=['d'])
     o['week'] = (o.d - pd.Timestamp('2026-08-03')).dt.days // 7 + 1
     o['hour_band'] = pd.cut(o.hr, [-1, 3, 9, 15, 21, 23], labels=['00-04 Night', '04-10', '10-16', '16-22', '22-24']).astype(str)
     # share the night store cost over that store-night's orders (since launch only)
